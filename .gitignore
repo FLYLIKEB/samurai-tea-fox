@@ -27,10 +27,10 @@ exports/
 !.env.example
 .pixellab.config.json
 
-# Local GJC/Codex/OMX runtime state
+# Local GJC/Codex runtime state
 .gjc/
 .omc/
-.omx/
+.project-work/
 
 # Python tooling caches
 __pycache__/

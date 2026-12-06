@@ -42,9 +42,18 @@ See [AGENTS.md](AGENTS.md) for authority hierarchy and scope rules. This file do
 **Pattern**: `src/ui/ui_content_bounds.gd::UiContentBounds` 공용 헬퍼 사용.
 - `fit_label(label, wrap := false, bounded := false)` — 일반 라벨은 고유 폭을 유지하고, 고정 콘텐츠 영역만 `bounded = true`로 clip + ellipsis 적용
 - `fit_button(button)` — clip_contents + clip_text + ellipsis
-- `add_safe_content(button, content, margins)` — 버튼 안에 `mouse_filter = IGNORE` 인 `MarginContainer("SafeContent")`를 두어 프레임 여백만큼 콘텐츠를 안쪽으로 배치
+- `add_safe_content(parent, content, margins)` — `parent`(Button 또는 다른 Control) 안에 `mouse_filter = IGNORE` 인 `MarginContainer("SafeContent")`를 두어 프레임 여백만큼 콘텐츠를 안쪽으로 배치. `parent`가 Button이면 내부적으로 `fit_button` 적용
+- `fit_close_button(button)` — 팝업 닫기(×) 버튼 표준화: 38x38 최소 크기, 폰트 22px, `normal`/`hover` 스타일박스와 폰트 색을 동일하게 고정해 hover 시 크기/색 튐 방지
 
 **When to apply**: `game_hud.gd`, `detail_popup.gd` 등에서 생성된 프레임 텍스처 위에 라벨/버튼을 올릴 때 매번 새로 구현하지 말고 이 헬퍼를 재사용한다.
+
+---
+
+## 팝업 크기를 가용 뷰포트에 맞추기
+
+**Pattern**: `src/ui/ui_popup_layout.gd::UiPopupLayout.fitted_size(preferred, available)` — 선호 크기와 가용 공간(보통 `viewport_size - margin`)을 받아, 화면이 좁을 때 `WIDE_WIDTH_RATIO`(0.82) 비율로 폭을 줄이고 높이는 가용 공간을 넘지 않게 clamp한 `Vector2`를 반환.
+
+**When to apply**: 팝업/메뉴 패널 크기를 뷰포트 대비 계산할 때 직접 min/clamp 로직을 작성하지 말고 이 헬퍼를 재사용한다. `game_hud.gd`에 3곳(디테일 팝업, 액션 메뉴, 일반 메뉴) 적용 사례 있음.
 
 ---
 

@@ -5,7 +5,7 @@
 - 상태: Active
 - 갱신일: 2026-09-20
 - 제품 화면: Godot 4.x 모바일·데스크톱 게임 HUD, 메뉴, 대화 화면
-- 검토 근거: `AGENTS.md`, `docs/architecture.md`, `assets/style/art-style-tokens.json`, `src/ui/game_hud.gd`, `src/ui/pixel_ui_theme.gd`, `.omx/artifacts/visual-ralph/ui-redesign/`
+- 검토 근거: `AGENTS.md`, `docs/architecture.md`, `assets/style/art-style-tokens.json`, `src/ui/game_hud.gd`, `src/ui/pixel_ui_theme.gd`, `.project-work/artifacts/visual-ralph/ui-redesign/`
 - 상위 정본: Notion `09. 아트디렉션·맵·UI`와 `🎨 아트 에셋` DB
 
 ## 브랜드
